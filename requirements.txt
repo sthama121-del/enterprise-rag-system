@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Enterprise RAG System — Python 3.11.9 Dependencies
+# ─────────────────────────────────────────────────────────────────────────────
+# Install with:  pip install -r requirements.txt
+# For development:  pip install -r requirements-dev.txt
+
+# ── Web Framework ─────────────────────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+
+# ── LLM & Embeddings ─────────────────────────────────────────────────────────
+openai==1.57.2                          # GPT-4o + text-embedding-3-large
+
+# ── Document Parsing ──────────────────────────────────────────────────────────
+pdfplumber==0.11.4                      # PDF extraction with layout awareness
+python-docx==1.1.2                      # Word document parsing
+beautifulsoup4==4.12.3                  # HTML parsing
+lxml==5.3.0                             # Fast XML/HTML parser
+httpx==0.28.1                           # Async HTTP for document fetching
+
+# ── Tokenisation ──────────────────────────────────────────────────────────────
+tiktoken==0.8.0                         # OpenAI tokenizer (GPT-4 encoding)
+
+# ── Local Embedding & Reranking Models ────────────────────────────────────────
+sentence-transformers==3.3.1            # BGE embeddings + cross-encoder reranker
+torch==2.5.1                            # PyTorch backend for transformers
+
+# ── Vector Store Clients (install only what you use) ─────────────────────────
+pinecone-client==5.0.1                  # Pinecone vector database
+# weaviate-client==4.9.3               # Weaviate vector database
+# asyncpg==0.30.0                      # PostgreSQL async driver (for pgvector)
+# pgvector==0.3.6                      # pgvector Python client
+
+# ── Reranking ─────────────────────────────────────────────────────────────────
+cohere==5.12.0                          # Cohere Rerank API (optional)
+
+# ── Evaluation ────────────────────────────────────────────────────────────────
+ragas==0.2.8                            # RAG evaluation framework
+numpy==1.26.4                           # Numerical operations
+
+# ── Observability ─────────────────────────────────────────────────────────────
+langsmith==0.2.4                        # LLM chain tracing
+aiofiles==24.1.0                        # Async file I/O for logging
+
+# ── Security ──────────────────────────────────────────────────────────────────
+python-jose[cryptography]==3.3.0        # JWT validation
+passlib[bcrypt]==1.7.4                  # Password hashing
+
+# ── Async Utilities ───────────────────────────────────────────────────────────
+anyio==4.7.0                            # Async compatibility layer
+
+# ── Caching ───────────────────────────────────────────────────────────────────
+redis==5.2.1                            # Redis cache for embeddings + responses
